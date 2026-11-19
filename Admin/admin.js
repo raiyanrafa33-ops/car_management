@@ -63,17 +63,13 @@ let orders = [
     }
 ];
 
-// Variables used while adding, editing and viewing records.
 let nextCarId = 4;
 let editingCarId = 0;
 let selectedHistoryCustomerId = "";
 
-// Find an HTML element by its id. This helper uses getElementById().
 function getElement(elementId) {
     return document.getElementById(elementId);
 }
-
-// Convert special characters before placing user text inside an HTML table.
 function escapeHTML(value) {
     let text = String(value);
     let safeText = "";
@@ -98,8 +94,6 @@ function escapeHTML(value) {
 
     return safeText;
 }
-
-// Show Bangladeshi-style comma placement in a price.
 function formatMoney(amount) {
     let numberText = String(amount);
 
