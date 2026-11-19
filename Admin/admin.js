@@ -397,7 +397,6 @@ function saveCar() {
     getElement("saveCarButton").innerHTML = "Save Car";
     getElement("carFormHeading").innerHTML = "Add a New Car";
 
-    // false stops the browser from sending/reloading this demo form.
     return false;
 }
 
@@ -438,7 +437,7 @@ function deleteCar(carId) {
     alert("Car deleted.");
 }
 
-// Change car availability by using a switch statement.
+// Change car availability 
 function changeCarStatus(carId) {
     for (let i = 0; i < cars.length; i++) {
         if (cars[i].id === carId) {
@@ -459,7 +458,7 @@ function changeCarStatus(carId) {
     renderAll();
 }
 
-// Change order status by using a switch statement.
+// Change order status 
 function changeOrderStatus(orderId) {
     for (let i = 0; i < orders.length; i++) {
         if (orders[i].id === orderId) {
@@ -526,13 +525,10 @@ function activateMenu(menuId) {
     }
 }
 
-// Search tables when the user releases a key.
 getElement("carSearch").addEventListener("keyup", renderCars);
 getElement("orderSearch").addEventListener("keyup", renderOrders);
 getElement("customerSearch").addEventListener("keyup", renderCustomers);
 
-// Show the initial dashboard data when the page opens.
 renderAll();
 
-// Log a short message for debugging in the browser console.
 console.log("CarSphere Admin Dashboard is ready.");
