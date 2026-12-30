@@ -225,7 +225,7 @@ function requestOrderCancellation($orderId, $userId, $reason) {
     if (!in_array($order["order_status"], ["Pending", "Confirmed"], true)) {
         return false;
     }
-    $newPaymentStatus = ($order["payment_status"] === "Paid") ? "Refund Pending" : "Cancelled";
+    $newPaymentStatus = ($order["payment_status"] === "Paid") ? "Refunded" : "Pending";
 
     $stmt = $conn->prepare(
         "UPDATE orders

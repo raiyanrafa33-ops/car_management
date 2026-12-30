@@ -4,7 +4,7 @@ require_once __DIR__ . "/Database.php";
 function authenticateUser($usernameOrEmail, $password) {
     global $conn;
     $stmt = $conn->prepare(
-        "SELECT id, full_name, username, email, password_hash, role, photo, status
+        "SELECT id, full_name, username, email, password_hash, photo, status
          FROM users
          WHERE username = ? OR email = ?"
     );
@@ -21,6 +21,7 @@ function authenticateUser($usernameOrEmail, $password) {
     $stmt->close();
 
     if ($account && password_verify($password, $account["password_hash"])) {
+        $account["role"] = "customer";
         return $account;
     }
     return null;

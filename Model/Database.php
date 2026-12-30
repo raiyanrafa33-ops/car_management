@@ -1,6 +1,6 @@
 <?php
 mysqli_report(MYSQLI_REPORT_OFF);
-$conn = new mysqli("localhost", "root", "", "car_management");
+$conn = new mysqli("localhost", "root", "", "carsphere_merged");
 if ($conn->connect_error) {
     http_response_code(500);
     die("Database connection failed.");

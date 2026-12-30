@@ -52,7 +52,7 @@ function registerCustomer($fullName, $username, $email, $phone, $hash, $photo = 
 function getCustomerById($id) {
     global $conn;
     $stmt = $conn->prepare(
-        "SELECT id, full_name, username, email, phone, nid_license, address, photo, role, status, created_at
+        "SELECT id, full_name, username, email, phone, nid_license, address, photo, status, created_at
          FROM users
          WHERE id = ?"
     );
