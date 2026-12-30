@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarSphere | Account Settings</title>
+<link rel="stylesheet" href="admin.css">
+<style>
+main{max-width:660px;margin:4vh auto;background:#fff;padding:clamp(18px,4vw,38px);border-radius:16px;box-shadow:0 10px 30px #10234a12}
+fieldset{border:0;border-top:1px solid #dde1ea;padding:14px 0;margin:18px 0 0}
+legend{font-size:17px;font-weight:bold;padding-right:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:600}
+input{padding:12px;border:1px solid #c6cdd7;border-radius:7px;width:100%;margin-top:6px;font-size:16px}
+p{color:#515971;line-height:1.5}
+#message{color:#af2626}button{cursor:pointer}button:disabled{opacity:.5}
+</style><script src="settings.js" defer></script></head><body>
+<header class="topbar"><div class="brand"><h1>CarSphere</h1></div><a class="logout-link" href="admin.html">Back to dashboard</a></header>
+<main><h2>Account Settings</h2><p>Update your administrator profile. Sign in with your username or email.</p>
+<form id="settings" method="post" action="../Controller/settingsController.php">
+<fieldset><legend>Profile</legend><div class="grid">
+<label>Display name<input name="name" maxlength="100" required></label>
+<label>Username<input name="username" autocomplete="username" maxlength="50" required></label></div>
+<br><label>Email (optional)<input type="email" name="email" maxlength="254" autocomplete="email"></label></fieldset>
+<fieldset><legend>Change password</legend><p>Leave both fields blank to keep your password. New passwords need at least 8 characters.</p>
+<div class="grid"><label>New password<input type="password" name="new" autocomplete="new-password" minlength="8"></label>
+<label>Confirm new password<input type="password" name="confirm" autocomplete="new-password"></label></div></fieldset>
+<fieldset><legend>Confirm changes</legend><label>Current password<input type="password" name="current" autocomplete="current-password" required></label></fieldset>
+<input type="hidden" name="token"><p>Saving signs you out of this browser.</p>
+<button class="primary-button" disabled>Save Changes</button></form><p id="message" role="status"></p></main></body></html>

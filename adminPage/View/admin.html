@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CarSphere | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js?v=3" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div>
+                <h1>CarSphere</h1>
+                <p>ADMINISTRATION</p>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <span class="admin-avatar">A</span>
+            <div class="admin-info">
+                <strong id="adminName">Administrator</strong>
+            </div>
+            <a class="logout-link" id="logoutLink" href="../Controller/logoutController.php">Log out</a>
+        </div>
+    </header>
+
+    <div class="page-layout">
+        <nav class="sidebar">
+            <p class="sidebar-label">WORKSPACE</p>
+            <a class="menu-link active" id="menuDashboard" href="#dashboard" onclick="activateMenu('menuDashboard')"><span class="menu-icon">▦</span> Dashboard</a>
+            <a class="menu-link" id="menuCars" href="#cars" onclick="activateMenu('menuCars')"><span class="menu-icon">▰</span> Manage Cars</a>
+            <a class="menu-link" id="menuCustomers" href="#customers" onclick="activateMenu('menuCustomers')"><span class="menu-icon">♙</span> Customers</a>
+            <a class="menu-link" id="menuOrders" href="#orders" onclick="activateMenu('menuOrders')"><span class="menu-icon">▤</span> Orders</a>
+            <a class="menu-link" id="menuReports" href="#reports" onclick="activateMenu('menuReports')"><span class="menu-icon">▥</span> Reports</a>
+
+            <p class="sidebar-label sidebar-label-space">MANAGEMENT</p>
+            <a class="menu-link" id="menuAddCar" href="#add-car" onclick="activateMenu('menuAddCar')"><span class="menu-icon">＋</span> Add New Car</a>
+            <a class="menu-link" id="menuHistory" href="#customer-history" onclick="activateMenu('menuHistory')"><span class="menu-icon">◷</span> Customer History</a>
+            <a class="menu-link" href="../Controller/inboxController.php?type=messages"><span class="menu-icon">✉</span> Contact Messages</a>
+            <a class="menu-link" href="../Controller/inboxController.php?type=feedback"><span class="menu-icon">★</span> Customer Feedback</a>
+            <a class="menu-link" href="settings.html"><span class="menu-icon">⚙</span> Account Settings</a>
+        </nav>
+
+        <main class="main-content">
+            <section class="page-heading" id="dashboard">
+                <div>
+                    <p class="eyebrow">OVERVIEW / DASHBOARD</p>
+                    <h2>Welcome back, <b id="welcomeName">Admin</b><span>.</span></h2>
+                </div>
+            </section>
+
+            <section class="hero-card">
+                <div class="hero-image-wrap">
+                    <img src="admin.png" alt="Black luxury car inside a modern showroom">
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-heading"><span>Total Cars</span></div>
+                    <h3 id="totalCars">24</h3>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-heading"><span>Total Customers</span></div>
+                    <h3 id="totalCustomers">128</h3>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-heading"><span>Total Orders</span></div>
+                    <h3 id="totalOrders">36</h3>
+                </div>
+                <div class="stat-card revenue-card">
+                    <div class="stat-heading"><span>Revenue (pre-tax)</span></div>
+                    <h3 id="totalRevenue">$ 8,45,000</h3>
+                </div>
+            </section>
+
+            <section class="section-block" id="orders">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">LATEST ACTIVITY</p>
+                        <h3>Recent Orders</h3>
+                    </div>
+                    <a class="outline-button" href="#orders-table">View All Orders <span>→</span></a>
+                </div>
+                <div class="table-tools">
+                    <input class="table-search" type="search" id="orderSearch" placeholder="Search orders..." aria-label="Search orders">
+                </div>
+                <div class="table-wrap" id="orders-table">
+                    <table>
+                        <thead>
+                            <tr><th>Order ID</th><th>Customer</th><th>Vehicle</th><th>Amount</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="ordersTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-block" id="cars">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">VEHICLE CATALOG</p>
+                        <h3>Manage Cars</h3>
+                    </div>
+                    <a class="primary-button" href="#add-car">＋ Add New Car</a>
+                </div>
+                <div class="table-tools">
+                    <input class="table-search" type="search" id="carSearch" placeholder="Search cars..." aria-label="Search cars">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Vehicle</th><th>Brand</th><th>Price</th><th>Availability</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="carsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-block" id="add-car">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CATALOG MANAGEMENT</p>
+                        <h3 id="carFormHeading">Add a New Car</h3>
+                    </div>
+                </div>
+                <form class="car-form" id="carForm" action="#" method="post" enctype="multipart/form-data" onsubmit="return saveCar()">
+                    <div class="form-grid">
+                        <div class="form-field"><label for="carName">Car Name</label><input type="text" id="carName" name="carName" placeholder="e.g. Aventador SVJ" required></div>
+                        <div class="form-field"><label for="brand">Brand</label><input type="text" id="brand" name="brand" placeholder="e.g. Lamborghini" required></div>
+                        <div class="form-field"><label for="price">Price ($)</label><input type="number" id="price" name="price" placeholder="Enter price" min="1" step="1" required></div>
+                        <div class="form-field"><label for="availability">Availability</label><select id="availability" name="availability"><option value="Available">Available</option><option value="Reserved">Reserved</option><option value="Sold">Sold</option></select></div>
+                    </div>
+                    <div class="form-field description-field"><label for="description">Short Description</label><textarea id="description" name="description" rows="3" placeholder="Write a short description of the car"></textarea></div>
+                    <div class="form-field description-field"><label for="carPhoto">Car Photo (optional, JPG/PNG, max 2 MB)</label><input type="file" id="carPhoto" name="carPhoto" accept="image/jpeg,image/png"></div>
+                    <div class="form-actions"><button type="submit" class="primary-button" id="saveCarButton">Save Car</button><button type="reset" class="secondary-button" id="clearCarButton" onclick="clearCarForm()">Clear Form</button></div>
+                    <p class="form-feedback" id="carFormMessage" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="section-block" id="customers">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CUSTOMER DIRECTORY</p>
+                        <h3>Customers</h3>
+                    </div>
+                </div>
+                <div class="table-tools">
+                    <input class="table-search" type="search" id="customerSearch" placeholder="Search customers..." aria-label="Search customers">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Customer ID</th><th>Customer</th><th>Email</th><th>Orders</th><th>History</th></tr></thead>
+                        <tbody id="customersTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-block" id="customer-history">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CUSTOMER ACTIVITY</p>
+                        <h3 id="historyHeading">Customer History</h3>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Order ID</th><th>Vehicle</th><th>Order Date</th><th>Amount</th><th>Status</th></tr></thead>
+                        <tbody id="historyTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-block" id="reports">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">BUSINESS SUMMARY</p>
+                        <h3>Reports & Revenue</h3>
+                    </div>
+                </div>
+                <div class="report-grid">
+                    <div class="report-card"><p>Total Sales</p><h4 id="reportSales">$ 8,45,000</h4></div>
+                    <div class="report-card"><p>Orders Received</p><h4 id="reportOrders">36</h4></div>
+                    <div class="report-card"><p>Cars Sold</p><h4 id="reportCarsSold">12</h4></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
