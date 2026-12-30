@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1, "brand": "Lamborghini", "name": "Aventador SVJ", "price": 520000,
+    "image": "l.png", "gallery": ["l.png", "l.png", "l.png"],
+    "engine": "6.5L V12", "power": "759 hp", "speed": "350 km/h", "seats": 2,
+    "description": "A high-performance flagship super sports car with a roaring naturally aspirated V12 engine."
+  },
+  {
+    "id": 2, "brand": "Rolls-Royce", "name": "Phantom Series II", "price": 470000,
+    "image": "rr.png", "gallery": ["rr.png", "rr.png", "rr.png"],
+    "engine": "6.75L Twin-Turbo V12", "power": "563 hp", "speed": "250 km/h", "seats": 5,
+    "description": "The pinnacle of luxury motoring with an ultra-smooth V12 and a magic carpet ride."
+  },
+  {
+    "id": 3, "brand": "Bugatti", "name": "Chiron Pur Sport", "price": 3600000,
+    "image": "bug.png", "gallery": ["bug.png", "bug.png", "bug.png"],
+    "engine": "8.0L W16 Quad-Turbo", "power": "1500 hp", "speed": "350 km/h", "seats": 2,
+    "description": "A track-focused hypercar with a big rear wing and explosive agility."
+  },
+  {
+    "id": 4, "brand": "Mercedes-Benz", "name": "G 65 AMG Final Edition", "price": 300000,
+    "image": "mb.png", "gallery": ["mb.png", "mb.png", "mb.png"],
+    "engine": "6.0L Twin-Turbo V12", "power": "621 hp", "speed": "230 km/h", "seats": 5,
+    "description": "An exclusive luxury SUV with an iconic boxy design and bronze trim."
+  },
+  {
+    "id": 5, "brand": "Tesla", "name": "Cybertruck", "price": 80000,
+    "image": "tesla.png", "gallery": ["tesla.png", "tesla.png", "tesla.png"],
+    "engine": "Electric Tri-Motor", "power": "845 hp", "speed": "209 km/h", "seats": 5,
+    "description": "A futuristic electric pickup truck with a stainless-steel body and huge towing power."
+  }
+]

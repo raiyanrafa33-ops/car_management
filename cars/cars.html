@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CarSphere - All Cars</title>
+    <link rel="stylesheet" href="cars.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>Welcome to CarSphere</h2>
+        <a href="../home/home.html">Home</a>
+        <a href="cars.html">Cars</a>
+        <a href="../order/order.html">Order</a>
+        <span id="user-area"></span>
+    </div>
+
+    <div class="section">
+        <h2>All Cars</h2>
+
+        <!-- Cookie theke last dekha car -->
+        <p id="last-viewed"></p>
+
+        <!-- Search, Filter, Sort -->
+        <div class="filter-box">
+            <label for="keyword">Search:</label>
+            <input type="text" id="keyword" placeholder="Car name or brand">
+
+            <label for="brand">Brand:</label>
+            <select id="brand">
+                <option value="">All Brands</option>
+                <option>Lamborghini</option>
+                <option>Rolls-Royce</option>
+                <option>Bugatti</option>
+                <option>Mercedes-Benz</option>
+                <option>Tesla</option>
+            </select>
+
+            <label for="min">Min Price:</label>
+            <input type="text" id="min" class="small" placeholder="0">
+
+            <label for="max">Max Price:</label>
+            <input type="text" id="max" class="small" placeholder="5000000">
+
+            <label for="sort">Sort:</label>
+            <select id="sort">
+                <option value="">Default</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+
+            <button id="search-btn">Search</button>
+            <button id="reset-btn">Reset</button>
+        </div>
+
+        <!-- JS ekhane car gula boshay -->
+        <div id="car-list" class="car-list"></div>
+    </div>
+
+    <!-- Popup: login na thakle ei box ashe -->
+    <div id="popup" class="popup">
+        <div class="popup-box">
+            <h3>Login Required</h3>
+            <p id="popup-text"></p>
+            <a href="../account/login.html" class="btn blue">Login</a>
+            <a href="../account/signup.html" class="btn orange">Sign Up</a>
+            <button onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <script src="user.js"></script>
+    <script src="cars.js"></script>
+</body>
+</html>
