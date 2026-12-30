@@ -91,3 +91,15 @@ footer {
 footer h2 {
     font-size: 28px;
 }
+nav { z-index:10; }
+.car img { max-width:50%; object-fit:contain; }
+.car img, .car .description, .car h2 {transition: transform .32s ease, color .32s ease, filter .32s ease;}
+.car:is(:hover,:focus-visible) img { transform:scale(1.055) translateY(-5px); filter:drop-shadow(0 12px 8px #11142a26); }
+.car:is(:hover,:focus-visible) .description {transform:translateY(-6px) scale(1.025); color:#15185e;}
+.car:is(:hover,:focus-visible) h2 {color:navy;}
+@media(max-width:760px){
+.car {flex-direction:column; gap:10px; padding:0 22px;}
+.car img {order:-1;max-width:100%;height:auto;}
+.car .description {width:100%;}
+}
+@media(prefers-reduced-motion:reduce){.car *{transition:none!important; transform:none!important;}}
