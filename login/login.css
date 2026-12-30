@@ -59,3 +59,17 @@ body {
     margin-top: 10px;
     font-size: 14px;
 }
+.backbtn {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.backbtn:hover {
+    background-color: gray;
+}
