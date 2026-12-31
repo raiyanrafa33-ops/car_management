@@ -1,0 +1,105 @@
+ body {
+        margin: 0;
+        font-family: Yu Gothic UI, sans-serif;
+    }
+    nav {
+        position: sticky;
+        top: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: black;
+    }
+    nav h2 {
+        color: white;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+    }
+    nav a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 25px 30px;
+    }
+    nav a:hover,
+    nav a.active {
+        background: navy;
+    }
+    video {
+        display: block;
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+    }
+    .about {
+    color: black;
+    text-align: center;
+    font-family: Yu Gothic UI, sans-serif;
+    }
+    .text {
+        font-size: 17px;
+    }
+    .fv h2{
+    text-align: left;
+    margin-left: 10px;
+    color:goldenrod;
+    }
+    .description h2{color:rgb(185, 66, 66);}
+    .car {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    margin: 40px 0 80px 0;
+    padding: 0 30px;
+    }
+
+    .car img {
+    width: 600px;
+    height: 280px;
+    object-fit: cover;
+    }
+
+    .car .description {
+    width: 500px;
+    }
+
+    .car p {
+    font-size: 16px;
+    margin: 20px 0;
+    text-align: left;
+    margin-left:10px;
+    }
+
+    .car h2 {
+    font-size: 30px;
+    font-weight: normal;
+    margin-left:10px;
+    }
+footer p {
+    color: #e1dede89;
+}
+
+footer {
+    background-color: #141414;
+    color: white;
+    padding: 40px;
+}
+
+footer h2 {
+    font-size: 28px;
+}
+nav { z-index:10; }
+.car img { max-width:50%; object-fit:contain; }
+.car img, .car .description, .car h2 {transition: transform .32s ease, color .32s ease, filter .32s ease;}
+.car:is(:hover,:focus-visible) img { transform:scale(1.055) translateY(-5px); filter:drop-shadow(0 12px 8px #11142a26); }
+.car:is(:hover,:focus-visible) .description {transform:translateY(-6px) scale(1.025); color:#15185e;}
+.car:is(:hover,:focus-visible) h2 {color:navy;}
+@media(max-width:760px){
+.car {flex-direction:column; gap:10px; padding:0 22px;}
+.car img {order:-1;max-width:100%;height:auto;}
+.car .description {width:100%;}
+}
+@media(prefers-reduced-motion:reduce){.car *{transition:none!important; transform:none!important;}}
