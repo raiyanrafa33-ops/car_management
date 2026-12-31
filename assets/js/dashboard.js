@@ -411,6 +411,55 @@ function setupScrollSpy() {
     onScroll();
 }
 
+// Terms & Conditions Modal Popup (syncs checkbox with #checkoutAgree)
+function openTermsModal() {
+    let modal = document.getElementById("termsModal");
+    let checkoutAgree = document.getElementById("checkoutAgree");
+    let modalAgree = document.getElementById("modalTermsAgree");
+    if (!modal) return;
+    if (checkoutAgree && modalAgree) {
+        modalAgree.checked = checkoutAgree.checked;
+    }
+    modal.style.display = "flex";
+    modal.classList.add("open");
+}
+
+function closeTermsModal() {
+    let modal = document.getElementById("termsModal");
+    if (modal) {
+        modal.classList.remove("open");
+        modal.style.display = "none";
+    }
+}
+
+function setupTermsModalSync() {
+    let modal = document.getElementById("termsModal");
+    let checkoutAgree = document.getElementById("checkoutAgree");
+    let modalAgree = document.getElementById("modalTermsAgree");
+    if (!modal) return;
+
+    if (modalAgree && checkoutAgree) {
+        modalAgree.addEventListener("change", function () {
+            checkoutAgree.checked = modalAgree.checked;
+        });
+        checkoutAgree.addEventListener("change", function () {
+            modalAgree.checked = checkoutAgree.checked;
+        });
+    }
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            closeTermsModal();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.classList.contains("open")) {
+            closeTermsModal();
+        }
+    });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     let navAvatar = document.getElementById("navAvatar");
     if (navAvatar) navAvatar.onclick = toggleCueCard;
@@ -420,4 +469,5 @@ document.addEventListener("DOMContentLoaded", function () {
     setupLiveOrderSearch();
     updateCheckoutSummary();
     setupScrollSpy();
+    setupTermsModalSync();
 });
