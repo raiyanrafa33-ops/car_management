@@ -29,7 +29,17 @@ function placeOrder(event) {
     let carName = carSelect.options[carSelect.selectedIndex].text;
     let price = document.getElementById("carPrice").value;
     let message = document.getElementById("orderMessage");
-    message.innerHTML = "<b>Purchase Successful!</b><br>Vehicle: " + carName + "<br>Price: " + price + "<br>Status: Confirmed";
+    let heading = document.createElement("b");
+    heading.textContent = "Purchase Successful!";
+    message.replaceChildren(
+        heading,
+        document.createElement("br"),
+        "Vehicle: " + carName,
+        document.createElement("br"),
+        "Price: " + price,
+        document.createElement("br"),
+        "Status: Confirmed"
+    );
     message.style.color = "green";
     return false;
 }
