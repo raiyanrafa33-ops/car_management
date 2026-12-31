@@ -374,7 +374,8 @@ $selectedCheckoutAgree = !empty($checkoutOld["agree"]);
                 <span id="orderSearchStatus" class="hint-text"></span>
             </div>
 
-            <table class="order-table">
+            <div class="orders-table-wrap">
+                <table class="order-table">
                 <thead>
                     <tr>
                         <th>Order ID</th>
@@ -417,6 +418,7 @@ $selectedCheckoutAgree = !empty($checkoutOld["agree"]);
                     <?php endif; ?>
                 </tbody>
             </table>
+            </div>
         </section>
 
         <!-- 7. ORDER DETAILS & SIMULATED PAYMENT -->
@@ -578,11 +580,16 @@ $selectedCheckoutAgree = !empty($checkoutOld["agree"]);
                         </div>
 
                         <div class="form-group">
-                            <label class="inline-radio">
+                            <div class="inline-radio">
                                 <input type="checkbox" id="checkoutAgree" name="agree" value="1"
                                        <?= $selectedCheckoutAgree ? "checked" : "" ?>>
-                                I agree to the CarSphere terms &amp; simulated payment policy
-                            </label>
+                                <label for="checkoutAgree" style="font-weight:500; cursor:pointer;">
+                                    I agree to the
+                                </label>
+                                <button type="button" class="terms-link" onclick="openTermsModal()">
+                                    CarSphere Terms &amp; Conditions and Simulated Payment Policy
+                                </button>
+                            </div>
                             <span class="error-text"><?= e($checkoutErrors["agree"] ?? "") ?></span>
                         </div>
 
@@ -651,6 +658,39 @@ $selectedCheckoutAgree = !empty($checkoutOld["agree"]);
             <?php endif; ?>
         </section>
 
+    </div>
+
+    <!-- Terms & Conditions Modal Popup -->
+    <div id="termsModal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="termsModalTitle">CarSphere Terms &amp; Conditions &amp; Simulated Payment Policy</h3>
+                <button type="button" class="modal-close" onclick="closeTermsModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>1. Order Placement &amp; Server-Side Pricing</h4>
+                <p>All vehicle prices, applicable 5% tax/processing fees, and grand totals are verified and calculated on the CarSphere server at the time of order submission. Availability is subject to current showroom inventory.</p>
+
+                <h4>2. Simulated Payment Policy</h4>
+                <p>Payments processed through this portal (Bank Transfer, Credit/Debit Card, Mobile Banking, or Cash on Delivery) are simulated for demonstration and order-tracking purposes. No real financial transaction or card charge is executed.</p>
+
+                <h4>3. Delivery &amp; Inspection</h4>
+                <p>Customers must provide an accurate delivery address and a valid future delivery date. Upon delivery, the vehicle should be inspected against the order summary and accompanying contract.</p>
+
+                <h4>4. Cancellation &amp; Refund Requests</h4>
+                <p>Orders in <b>Pending</b> or <b>Confirmed</b> status may be requested for cancellation with a valid reason. Paid orders approved for cancellation are marked as <b>Refunded</b> in the simulated payment ledger. Delivered orders cannot be cancelled online.</p>
+
+                <h4>5. Account &amp; Data Responsibility</h4>
+                <p>Customers are responsible for maintaining accurate profile, contact, and delivery information and keeping account credentials confidential.</p>
+            </div>
+            <div class="modal-footer">
+                <label class="inline-radio">
+                    <input type="checkbox" id="modalTermsAgree">
+                    I have read and agree to the CarSphere Terms &amp; Conditions
+                </label>
+                <button type="button" class="btn-primary" onclick="closeTermsModal()">Done</button>
+            </div>
+        </div>
     </div>
 
 </body>
